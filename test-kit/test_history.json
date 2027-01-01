@@ -1,0 +1,122 @@
+{
+ "version": "1.0",
+ "count": 16,
+ "swimmers": [
+  {
+   "name": "Alex Alpha",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {
+    "100 Free|S": {
+     "time": "1:11.20",
+     "date": "2026-05-10",
+     "segments": [
+      34.0,
+      37.2
+     ],
+     "cumulative": [
+      34.0,
+      71.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ben Bravo",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "James Thomas",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Carl B Charlie",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Dan Delta",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Eli O'Echo",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Finn J. Foxtrot",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Zoë Golf",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Hal Hotel India",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Max Mike-November",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Samuel Juliet",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "William Kilo",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Alan Lima",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Otto P Oscar",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Maxwell Papa",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  },
+  {
+   "name": "Quinn Quebec",
+   "dob": "2015-01-10",
+   "gender": "Boys",
+   "pbs": {}
+  }
+ ],
+ "issues": [
+  {
+   "type": "duplicateName",
+   "name": "Dan Delta",
+   "count": 2
+  }
+ ]
+}

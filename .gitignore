@@ -1,0 +1,12 @@
+node_modules/
+# keep real swimmer data out
+*.pdf
+!demo/*.pdf
+!test-kit/*.pdf
+*.xlsx
+*.xls
+*.csv
+history*.json
+!mock/history.json
+swimmers_pb.json
+coach_dashboard_backup_*.json

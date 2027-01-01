@@ -1,0 +1,17 @@
+{
+  "_note": "SYNTHETIC data for development only. Same shape the Prototype 2 endpoint will return. Segment times; nulls/0 = not recorded. Key = '<event>|<S or L>'.",
+  "swimmers": [
+    {"name": "Alex Demo", "dob": "2014-03-02", "gender": "Boys", "pbs": {
+      "200 Free|S": {"time": "2:38.86", "date": "2026-05-10", "segments": [37.05, 41.52, 41.58, 38.71], "cumulative": [37.05, 78.57, 120.15, 158.86]},
+      "100 Free|S": {"time": "1:10.92", "date": "2026-03-01", "segments": [33.80, 37.12], "cumulative": [33.80, 70.92]}}},
+    {"name": "Bella Sample", "dob": "2013-07-19", "gender": "Girls", "pbs": {
+      "50 Back|S": {"time": "44.07", "date": "2026-02-14", "segments": [], "cumulative": []},
+      "200 Free|S": {"time": "2:58.20", "date": "2026-04-02", "segments": [41.10, 0, 0, 0], "cumulative": [41.10, 0, 0, 0]}}},
+    {"name": "Chris Testa", "dob": "2012-11-05", "gender": "Boys", "pbs": {
+      "200 Free|S": {"time": "3:01.00", "date": "2026-01-20", "segments": [44.00, 0, 46.10, 45.70], "cumulative": [44.00, 0, 135.30, 181.00]},
+      "400 IM|S": {"time": "6:30.40", "date": "2026-06-06", "segments": [44.1, 50.2, 55.3, 49.9, 48.0, 47.7, 50.1, 45.1], "cumulative": [44.1, 94.3, 149.6, 199.5, 247.5, 295.2, 345.3, 390.4]}}},
+    {"name": "Dana Twin", "dob": "2014-01-10", "gender": "Girls", "pbs": {"100 Back|S": {"time": "1:31.20", "date": "2026-05-01", "segments": [44.0, 47.2], "cumulative": [44.0, 91.2]}}},
+    {"name": "Dana Twin", "dob": "2014-02-20", "gender": "Girls", "pbs": {"100 Back|S": {"time": "1:35.00", "date": "2026-05-01", "segments": [45.0, 50.0], "cumulative": [45.0, 95.0]}}},
+    {"name": "Eli Mismatch", "dob": "2011-04-04", "gender": "Boys", "pbs": {"100 Free|S": {"time": "1:05.00", "date": "2026-05-01", "segments": [30.0, 30.0], "cumulative": [30.0, 60.0]}}}
+  ]
+}

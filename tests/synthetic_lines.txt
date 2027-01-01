@@ -1,0 +1,11 @@
+Example SC HY-TEK's MEET MANAGER 8.0 - 01/12/2026 Page 1
+Example SC Demo Winter Meet 2026 - 19/12/2026 to 20/12/2026
+Demo Swimming Club Entries - All Events
+Demo Swimming Club-XX
+ 1 Demo, Alex - Male - Age: 12 - Ind/Rel: 2 / 0
+#525 Boys 10&O 200 Free 2:40.10 #631 Boys 10&O 100 Free 1:11.50
+ 2 Sample, Bella - Female - Age: 13 - Ind/Rel: 1 / 0
+#104 Girls 10&O 50 Back 44.50
+ 3 Nobody, Zed - Male - Age: 11 - Ind/Rel: 1 / 0
+#525 Boys 10&O 200 Free 3:20.00
+Demo Swimming Club-XX Total Individual Entries: 4 - Total Relays: 0

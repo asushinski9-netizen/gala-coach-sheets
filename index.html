@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gala Coach Sheets</title>
+<style>
+:root{--ink:#14232b;--mute:#5d6b73;--line:#c9d3d8;--bg:#f4f7f8;--card:#fff;--acc:#0b6e8a;--ok:#1d7a46;--warn:#9a5b00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--acc);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 12px 0 0}
+nav button{background:transparent;color:#fff;border:1px solid #ffffff88;padding:6px 14px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{background:#fff;color:var(--acc);font-weight:600}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:980px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:0 0 5px}
+input[type=text],input[type=date],select{width:100%;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,summary:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[type=file]{width:100%;padding:6px;border:1px dashed #9db3bc;border-radius:6px;background:#f8fbfc;font:inherit}
+input[type=file]::file-selector-button{margin-right:12px;padding:7px 14px;border:0;border-radius:5px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.field{margin-bottom:16px}.field:last-child{margin-bottom:0}
+.hint{margin:5px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+details.opt{margin:2px 0 18px;padding-top:12px;border-top:1px solid var(--line)}
+details.opt summary{cursor:pointer;color:var(--acc);font-weight:600;margin-bottom:12px}
+#s1 button.pri{display:block;margin-top:4px}
+button.pri{background:var(--acc);color:#fff;border:0;padding:9px 18px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc);padding:6px 12px;border-radius:6px;font:inherit;cursor:pointer}
+.msg{padding:9px 12px;border-radius:6px;margin:10px 0;border:1px solid}
+.msg.err{background:#fdecea;border-color:#f1b7b2;color:var(--bad)}.msg.warn{background:#fff6e5;border-color:#ecd29b;color:var(--warn)}.msg.ok{background:#e8f5ee;border-color:#a9d6bc;color:var(--ok)}.msg.info{background:#eef4f7;border-color:var(--line);color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input[type=text]{max-width:240px}.bar select{width:auto}
+.grp{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
+.grp>summary,.grp>.gh{padding:9px 12px;font-weight:600;cursor:pointer;background:#eef3f5;border-radius:8px}
+.erow{display:grid;grid-template-columns:28px 1.4fr 60px 90px 1fr;gap:8px;align-items:center;padding:7px 12px;border-top:1px solid var(--line)}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid;margin:0 4px 2px 0}
+.chip.ok{color:var(--ok);border-color:#a9d6bc;background:#e8f5ee}.chip.warn{color:var(--warn);border-color:#ecd29b;background:#fff6e5}.chip.bad{color:var(--bad);border-color:#f1b7b2;background:#fdecea}.chip.mute{color:var(--mute);border-color:var(--line)}
+.small{color:var(--mute);font-size:13px}
+/* ---------- recording sheets: A4 portrait, strips ---------- */
+#sheets{display:flex;flex-direction:column;gap:16px;align-items:center}
+.page{width:210mm;height:297mm;padding:8mm;box-sizing:border-box;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;border:1px solid var(--line);box-shadow:0 1px 4px #0002;overflow:hidden;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page:last-child{break-after:auto;page-break-after:auto}
+.strip{padding:2mm 0;box-sizing:border-box;border-bottom:.3mm dashed #888;break-inside:avoid}
+.strip table{border-collapse:collapse;table-layout:fixed;width:194mm}
+.strip th,.strip td{border:.3mm solid #000;text-align:center;font-size:9pt;padding:0}
+.strip .hd>*,.strip .a>*,.strip .b>*,.strip .d{height:10.2mm}
+.strip .hd>*{line-height:1.1}.strip .s{display:block;font-weight:400;font-size:8pt}
+.strip th.l{text-align:left;padding-left:1.2mm;font-size:10pt}
+.strip .a>*{font-size:12pt;background:#efefef}
+.strip .x{background:repeating-linear-gradient(135deg,#fff 0 1.1mm,#b5b5b5 1.1mm 1.4mm)!important}.strip th.x{color:transparent}
+.strip .d{text-align:left;padding:0 2.5mm;font-size:10.5pt;font-weight:700;white-space:nowrap}
+.strip .d div{display:flex;gap:2.5mm;align-items:center}.strip .d span+span{border-left:.3mm solid #000;padding-left:2.5mm}
+.strip .fb{text-align:left;vertical-align:top;padding:0;font-size:7.5pt;color:#444}
+.strip .fb .lb{height:4.2mm;line-height:4.2mm;padding:0 1.2mm;border-bottom:.25mm solid #888}
+.strip .fb .ln{border-bottom:.25mm solid #888;box-sizing:border-box}.strip .fb .ln:last-child{border-bottom:0}
+.strip tr.fbr>td{padding:0 1.2mm;text-align:left;font-size:7.5pt;color:#444}
+#checks{max-width:210mm;margin:0 auto 14px}
+.hidden{display:none!important}
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  header,.noprint,#s1,#s2,.bar,#checks{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  #sheets{display:block}
+  .page{border:0;box-shadow:none;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <h1>Gala Coach Sheets</h1>
+  <nav><button id="n1" class="on">1 Upload</button> <button id="n2" disabled>2 Review</button> <button id="n3" disabled>3 Print</button></nav>
+  <span class="small" id="histsrc" style="color:#d8eef4">History: none loaded</span>
+</header>
+<main>
+<section id="s1">
+  <div class="card">
+    <div class="field">
+      <label for="pdf">Accepted entries PDF</label>
+      <input type="file" id="pdf" accept="application/pdf">
+      <p class="hint">HY-TEK or club accepted-entries PDF. The layout is detected automatically.</p>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="d1">First day of the gala</label>
+        <input type="date" id="d1">
+        <p class="hint">Used to work out swimmer ages. Filled in from the PDF when it is shown there - please check it.</p>
+      </div>
+      <div class="field">
+        <label for="course">Course</label>
+        <select id="course"><option value="S">Short course (25m)</option><option value="L">Long course (50m)</option></select>
+        <p class="hint">Decides which PBs and county standards are used. Most PDFs do not say - please check it.</p>
+      </div>
+    </div>
+    <details class="opt">
+      <summary>Optional details</summary>
+      <div class="grid2">
+        <div class="field"><label for="gname">Gala name</label><input type="text" id="gname"><p class="hint">For your reference. Filled in from the PDF.</p></div>
+        <div class="field"><label for="d2">Last day</label><input type="date" id="d2"><p class="hint">For your reference. Filled in from the PDF.</p></div>
+        <div class="field"><label for="club">Your club</label><input type="text" id="club"><p class="hint">Only used to suggest your club when a PDF contains several clubs.</p></div>
+        <div class="field"><label for="aka">Other names / abbreviations</label><input type="text" id="aka" placeholder="e.g. BPSC, Broomfield"><p class="hint">Comma-separated. Remembered in this browser.</p></div>
+      </div>
+    </details>
+    <button class="pri" id="go">Process PDF</button>
+    <div id="s1msg"></div>
+  </div>
+  <div class="card hidden" id="clubpick">
+    <strong>This PDF has several clubs - choose yours</strong>
+    <p class="small">Your club name and abbreviations (under Optional details) are only used to suggest one. Nothing is chosen for you unless the name matches exactly.</p>
+    <input type="text" id="clubfilter" placeholder="Filter clubs">
+    <div id="clublist" style="max-height:260px;overflow:auto;margin:8px 0"></div>
+    <button class="pri" id="useclub" disabled>Use this club</button>
+  </div>
+  <div class="card">
+    <strong>County standards (QT / CT)</strong>
+    <p class="small" id="qtinfo">Loading...</p>
+    <button class="sec" id="qtrefresh">Refresh from GitHub</button>
+  </div>
+  <div class="card">
+    <strong>History data</strong>
+    <p class="small" id="histinfo">No history loaded yet. Load it from the Sheet below before processing a PDF; without it every swimmer shows as unmatched and the sheets have no PBs.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label for="hurl">Web app URL</label><input type="text" id="hurl" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"><p class="hint">The gala history script's URL (not the dashboard's). Remembered in this browser after a successful load.</p></div>
+      <div class="field"><label for="htoken">Access token</label><div style="display:flex;gap:8px"><input type="password" id="htoken" autocomplete="off" spellcheck="false" placeholder="This tool's own token"><button class="sec" type="button" id="htokshow">Show</button></div><p class="hint">Remembered in this browser only. Use this script's own token, never the dashboard's.</p></div>
+    </div>
+    <button class="pri" id="hload">Load from Sheet</button>
+    <div id="histmsg"></div>
+    <details class="opt" style="margin-top:14px;margin-bottom:0">
+      <summary>Offline option: load a JSON file instead</summary>
+      <div class="field"><input type="file" id="histfile" accept="application/json,.json"><p class="hint">A file in the same format as the Sheet script's reply (see README).</p></div>
+      <button class="sec" type="button" id="histsample">Load the built-in SAMPLE data (synthetic, for demos only)</button>
+    </details>
+  </div>
+</section>
+
+<section id="s2" class="hidden">
+  <div class="bar">
+    <input type="text" id="search" placeholder="Search swimmer name">
+    <select id="view"><option value="event">View by event</option><option value="swimmer">View by swimmer</option></select>
+    <button class="sec" id="selall">Select all</button><button class="sec" id="selnone">Select none</button>
+    <button class="sec hidden" id="confirmsug"></button>
+    <span class="small" id="selcount"></span>
+    <span style="flex:1"></span><button class="pri" id="topreview">Preview sheets</button>
+  </div>
+  <div id="clubline" class="small"></div>
+  <div id="s2msg"></div>
+  <div id="list"></div>
+</section>
+
+<section id="s3" class="hidden">
+  <div class="bar">
+    <button class="sec" id="back2">Back to review</button>
+    <select id="fswim"></select><select id="fev"></select>
+    <span class="small" id="pcount"></span>
+    <span style="flex:1"></span><button class="pri" id="print">Print / Save as PDF</button>
+  </div>
+  <p class="small noprint">In the print dialog choose A4, Portrait, Margins: None, Scale: 100% (not "Fit to page"). "Save as PDF" gives the same layout as printing.</p>
+  <div id="checks" class="noprint"></div>
+  <div id="sheets"></div>
+</section>
+</main>
+
+<script src="src/core.js"></script>
+<script>
+(function () {
+const G = window.Gala, $ = id => document.getElementById(id);
+const S = { meta: null, swimmers: [], entries: [], roster: [], duplicates: [], matches: new Map(), sel: new Set(), history: 'mock/history.json' };
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); });
+  kids.flat().forEach(k => e.append(k && k.nodeType ? k : document.createTextNode(k == null ? '' : k)));
+  return e;
+}
+const msg = (el, kind, text) => { el.append(h('div', { class: 'msg ' + kind }, text)); };
+function show(n) {
+  ['s1', 's2', 's3'].forEach((s, i) => { $(s).classList.toggle('hidden', i + 1 !== n); $('n' + (i + 1)).classList.toggle('on', i + 1 === n); });
+  if (n === 2) renderList(); if (n === 3) renderPreview();
+}
+$('n1').onclick = () => show(1); $('n2').onclick = () => show(2); $('n3').onclick = () => show(3);
+
+// ---------- history: live Sheet endpoint (Prototype 2, Stage C), or an offline JSON file ----------
+// The roster is held in memory only (S.roster) and is never written to localStorage. Only the URL and token are remembered, under
+// gala_ keys (this tool shares an origin with the dashboard and never reads coach_ keys). A failed load never falls back to sample data.
+const HK_URL = 'gala_hist_url', HK_TOKEN = 'gala_hist_token', HIST_TRIES = 3, HIST_TIMEOUT_MS = 90000, HIST_DELAY_MS = 2000;
+try { $('hurl').value = localStorage.getItem(HK_URL) || ''; $('htoken').value = localStorage.getItem(HK_TOKEN) || ''; } catch (e) {}
+S.hist = null;
+// Copy of the dashboard's fetchWithRetry (retries 5xx, network errors and the extra statuses given; optional per-attempt timeout).
+function fetchWithRetry(url, options, maxAttempts, onRetry, extra) {
+  const retryStatuses = (extra && extra.retryStatuses) || [];
+  const timeoutMs = extra && extra.timeoutMs;
+  const delayMs = (extra && extra.delayMs) || 600;
+  return (async () => {
+    let lastErr;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      let timer = null;
+      try {
+        const opts = { ...options };
+        if (timeoutMs && typeof AbortController !== 'undefined') {
+          const ctrl = new AbortController();
+          opts.signal = ctrl.signal;
+          timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        }
+        const response = await fetch(url, opts);
+        clearTimeout(timer);
+        if (response.ok || attempt === maxAttempts || (response.status < 500 && !retryStatuses.includes(response.status))) return response;
+        lastErr = new Error(`HTTP ${response.status}: ${response.statusText}`);
+      } catch (err) {
+        clearTimeout(timer);
+        if (err && err.name === 'AbortError') { err = new Error('Timed out waiting for a response'); err.isTimeout = true; }
+        lastErr = err;
+        if (attempt === maxAttempts) throw err;
+      }
+      if (onRetry) onRetry(attempt, maxAttempts);
+      await new Promise(r => setTimeout(r, delayMs * attempt));
+    }
+    throw lastErr;
+  })();
+}
+function histWarn() {   // screen 2 is the one the coach is looking at while reviewing
+  const el = $('s2msg'); el.replaceChildren();
+  if (S.swimmers.length && !S.roster.length) msg(el, 'warn', 'No history is loaded, so every swimmer shows as unmatched and the PBs, splits and QT/CT on the sheets will be blank. Go back to step 1 to load history first.');
+}
+function applyHistory(v, src) {
+  S.roster = v.roster;
+  S.duplicates = v.issues.filter(x => x.kind === 'duplicateName').map(x => x.name);
+  S.hist = { kind: src.kind, label: src.label };
+  const when = v.meta.generated ? new Date(v.meta.generated).toLocaleString('en-GB') : '';
+  $('histinfo').textContent = src.label + ': ' + v.roster.length + ' swimmers loaded' + (v.meta.build ? ' (script build ' + v.meta.build + (when ? ', generated ' + when : '') + ')' : '') + '. Held in memory only - it is gone when this page is closed or reloaded.';
+  $('histsrc').textContent = 'History: ' + (src.kind === 'sheet' ? 'live Sheet' : src.kind === 'sample' ? 'SAMPLE data (synthetic)' : 'file');
+  if (S.swimmers.length) { matchAll(); renderList(); }
+  histWarn();
+}
+function showHistIssues(out, v) {
+  v.warnings.forEach(w => msg(out, 'warn', w));
+  const dups = v.issues.filter(x => x.kind === 'duplicateName'), skips = v.issues.filter(x => x.kind === 'skippedRow'), other = v.issues.filter(x => x.kind === 'other');
+  if (dups.length) out.append(h('div', { class: 'msg warn' }, dups.length + ' swimmer name' + (dups.length === 1 ? ' appears' : 's appear') + ' more than once in the Sheet, so ' + (dups.length === 1 ? 'those swimmers were' : 'those swimmers were') + ' left out of the history. They will show as unmatched; the Sheet needs fixing for them to get PBs.',
+    h('ul', { style: 'margin:6px 0 0;padding-left:18px' }, dups.map(x => h('li', {}, x.name + (x.count ? ' (' + x.count + ' entries)' : ''))))));
+  if (skips.length) out.append(h('div', { class: 'msg warn' }, h('details', {}, h('summary', {}, skips.length + ' Results row' + (skips.length === 1 ? ' was' : 's were') + ' skipped by the script and may be real swims (click for detail)'),
+    h('ul', { style: 'margin:6px 0 0;padding-left:18px' }, skips.map(x => h('li', {}, (x.rec != null ? 'Record ' + x.rec : 'A row') + ': ' + x.reason + (x.detail ? ' - ' + x.detail : '')))))));
+  if (other.length) msg(out, 'warn', other.length + ' note' + (other.length === 1 ? '' : 's') + ' of an unrecognised kind came with the reply and could not be shown.');
+}
+// Validates, then replaces the roster. Throws an error tagged isRejected (message is ready to show) if the payload is refused.
+function acceptHistory(raw, src, lenient, out) {
+  const v = G.validateHistoryPayload(raw, { lenient });
+  if (!v.ok) throw Object.assign(new Error(v.error), { isRejected: true });
+  const hadSwimmers = S.swimmers.length > 0;
+  applyHistory(v, src);
+  msg(out, 'ok', 'Loaded ' + v.roster.length + ' swimmers from ' + src.label + '.');
+  showHistIssues(out, v);
+  if (hadSwimmers) msg(out, 'warn', 'The swimmers in your PDF were matched again against this history. Any match you confirmed earlier needs confirming again.');
+}
+function histFail(out, err) {
+  console.error('History load failed:', err && err.name, err && err.message);
+  out.replaceChildren();
+  msg(out, 'err', coreOk() ? G.describeHistoryError(err, { tries: HIST_TRIES, timeoutSec: HIST_TIMEOUT_MS / 1000 }) : CORE_STALE);
+  msg(out, 'warn', S.hist ? 'Nothing was changed: the history already loaded (' + S.hist.label + ') is still in use.' : 'No history is loaded.');
+}
+$('htokshow').onclick = () => { const t = $('htoken'); t.type = t.type === 'password' ? 'text' : 'password'; $('htokshow').textContent = t.type === 'password' ? 'Show' : 'Hide'; };
+const CORE_STALE = 'This page is using an out-of-date src/core.js (it lacks the history checks). Replace src/core.js with the Stage C version, then reload with Ctrl+F5 so the browser does not use its cached copy.';
+const coreOk = () => ['matchAll', 'blockShared', 'sharedChoices', 'validateHistoryPayload', 'validateHistoryUrl', 'describeHistoryError'].every(k => typeof G[k] === 'function');
+if (!coreOk()) msg($('histmsg'), 'err', CORE_STALE);
+$('hload').onclick = async () => {
+  const out = $('histmsg'), btn = $('hload'); out.replaceChildren();
+  if (!coreOk()) return msg(out, 'err', CORE_STALE);
+  let uv, token;
+  try { uv = G.validateHistoryUrl($('hurl').value); token = $('htoken').value.trim(); } catch (e) { return histFail(out, e); }
+  if (!uv.ok) return msg(out, 'err', uv.error);
+  if (!token) return msg(out, 'err', 'Enter the access token.');
+  btn.disabled = true; btn.textContent = 'Loading...';
+  msg(out, 'info', 'Connecting to the Sheet...');
+  try {
+    const resp = await fetchWithRetry(uv.url + '?token=' + encodeURIComponent(token), { method: 'GET', credentials: 'omit' }, HIST_TRIES,
+      (attempt, max) => { out.replaceChildren(); msg(out, 'info', 'Google did not answer properly - trying again (attempt ' + (attempt + 1) + ' of ' + max + ')...'); },
+      { retryStatuses: [404], timeoutMs: HIST_TIMEOUT_MS, delayMs: HIST_DELAY_MS });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status + ': ' + resp.statusText);
+    let raw; try { raw = await resp.json(); } catch (e) { throw Object.assign(new Error('Reply was not valid data'), { isBadReply: true }); }
+    out.replaceChildren();
+    acceptHistory(raw, { kind: 'sheet', label: 'the Sheet' }, false, out);
+    try { localStorage.setItem(HK_URL, uv.url); localStorage.setItem(HK_TOKEN, token); } catch (e) {}   // only after a successful load
+  } catch (err) { histFail(out, err); }
+  finally { btn.disabled = false; btn.textContent = 'Load from Sheet'; }
+};
+$('histfile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const out = $('histmsg'); out.replaceChildren();
+  try {
+    let raw; try { raw = JSON.parse(await f.text()); } catch (x) { throw Object.assign(new Error('That file is not valid JSON.'), { isRejected: true }); }
+    acceptHistory(raw, { kind: 'file', label: 'file "' + f.name.slice(0, 60) + '"' }, true, out);
+  } catch (x) { histFail(out, x); }
+  e.target.value = '';
+};
+$('histsample').onclick = async () => {   // explicit click only: sample data is never loaded automatically
+  const out = $('histmsg'); out.replaceChildren();
+  try {
+    let raw; try { const r = await fetch(S.history); if (!r.ok) throw new Error('HTTP ' + r.status); raw = await r.json(); }
+    catch (x) { throw Object.assign(new Error('Could not load mock/history.json - open this page through the local server (start.bat).'), { isRejected: true }); }
+    acceptHistory(raw, { kind: 'sample', label: 'SAMPLE history (synthetic)' }, true, out);
+  } catch (x) { histFail(out, x); }
+};
+
+// ---------- County QT / CT (live from the dashboard's public GitHub file, cached in this browser) ----------
+const QT_URL = 'https://raw.githubusercontent.com/asushinski9-netizen/coach-dash/main/county_qt.json', QT_KEY = 'gala_county_qt';
+S.qt = null;
+function qtLabel() { if (!S.qt) return 'No county standards loaded - QT/CT rows will be blank.'; return S.qt.meta.title + ' (' + S.qt.times.length + ' standards, ' + S.qt.source + ' ' + S.qt.fetchedAt.slice(0, 16).replace('T', ' ') + ')'; }
+async function loadQT() {
+  const info = $('qtinfo'); let note = '';
+  try {
+    const r = await fetch(QT_URL, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const q = G.sanitiseQT(await r.json()); if (!q.times.length) throw new Error('no usable standards in file');
+    S.qt = { meta: q.meta, times: q.times, fetchedAt: new Date().toISOString(), source: 'fetched' };
+    try { localStorage.setItem(QT_KEY, JSON.stringify(S.qt)); } catch (e) {}
+  } catch (e) {
+    note = ' Live fetch failed (' + e.message + ').';
+    try { const c = JSON.parse(localStorage.getItem(QT_KEY) || 'null'); if (c && c.times && c.times.length) { S.qt = { ...c, source: 'cached' }; note += ' Using the copy cached in this browser.'; } } catch (x) {}
+  }
+  info.textContent = qtLabel() + note;
+  if (S.entries.length) renderList();
+}
+$('qtrefresh').onclick = loadQT; loadQT();
+const nowIso = () => new Date().toISOString().slice(0, 10);
+function rosterRec(entry) { const m = S.matches.get(entry.swimmerOrder); return m && m.chosen != null ? S.roster[m.chosen] : null; }
+function stdFor(entry) { return G.qtStandards(S.qt, rosterRec(entry), entry, $('course').value, nowIso()); }
+
+// ---------- PDF ----------
+async function pdfLines(file) {
+  const pdfjs = await import('./vendor/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  let lines = [], repairs = 0;
+  for (let p = 1; p <= doc.numPages; p++) {
+    const tc = await (await doc.getPage(p)).getTextContent();
+    const ls = G.lineify(tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] }))); repairs += ls.repairs || 0;
+    lines = lines.concat(ls);
+  }
+  lines.repairs = repairs;
+  return lines;
+}
+const AKA_KEY = 'gala_club_aka';
+try { $('aka').value = localStorage.getItem(AKA_KEY) || ''; } catch (e) {}
+$('aka').onchange = () => { try { localStorage.setItem(AKA_KEY, $('aka').value); } catch (e) {} };
+const wantedNames = () => [$('club').value].concat($('aka').value.split(',')).map(x => x.trim()).filter(Boolean);
+function loadResult(res, out) {
+  if (res.meta.name && !$('gname').value) $('gname').value = res.meta.name;
+  if (res.meta.club && !$('club').value) $('club').value = res.meta.club;
+  if (res.meta.dateFrom) $('d1').value = res.meta.dateFrom; if (res.meta.dateTo) $('d2').value = res.meta.dateTo;
+  S.swimmers = res.swimmers; S.entries = G.flatten(res.swimmers); S.sel = new Set(S.entries.map(e => e.key));
+  matchAll();
+  res.errors.forEach(e => msg(out, 'err', e + ' Check the PDF before printing.'));
+  res.warnings.forEach(w => msg(out, 'warn', w));
+  msg(out, res.errors.length ? 'warn' : 'ok', 'Read ' + res.swimmers.length + ' swimmers and ' + res.total + ' entries' + (res.club ? ' for ' + res.club : '') + ' (' + res.layout + ').');
+  $('clubline').replaceChildren(...(S.parsed ? ['Club: ', h('strong', {}, res.club || ''), ' ', h('button', { class: 'sec', onclick: () => { show(1); showPicker($('s1msg')); } }, 'Change club')] : []));
+  histWarn();
+  $('n2').disabled = false; $('n3').disabled = false; show(2);
+}
+function useClub(i, out, how) {
+  const r = G.selectClub(S.parsed, i); r.layout = S.parsed.layout;
+  $('clubpick').classList.add('hidden'); out.replaceChildren(); if (S.repairs) msg(out, 'warn', 'Repaired ' + S.repairs + ' character' + (S.repairs === 1 ? '' : 's') + ' in the text (the PDF stored some letters "f" as a symbol). Please check names that contain an "f".');
+  if (how) msg(out, 'ok', 'Using club "' + r.club + '" - ' + how + '.');
+  loadResult(r, out);
+}
+function showPicker(out) {
+  const res = S.parsed, sug = G.suggestClubs(res.clubs, wantedNames()), pre = sug.length && (sug.length === 1 || sug[0].score > sug[1].score) ? sug[0] : null;
+  if (pre && pre.score === 3) return useClub(pre.i, out, 'its name matches yours exactly (change it with "Change club" if wrong)');
+  const score = new Map(sug.map(x => [x.i, x.score])); let chosen = pre ? pre.i : null;
+  const draw = () => {
+    const q = $('clubfilter').value.trim().toLowerCase(), list = $('clublist'); list.replaceChildren();
+    res.clubs.map((c, i) => ({ c, i })).filter(x => !q || x.c.name.toLowerCase().includes(q))
+      .sort((a, b) => (score.get(b.i) || 0) - (score.get(a.i) || 0) || a.c.name.localeCompare(b.c.name))
+      .forEach(x => list.append(h('label', { style: 'display:flex;gap:8px;align-items:center;font-weight:400;margin:3px 0' },
+        h('input', { type: 'radio', name: 'clubsel', checked: chosen === x.i, onchange: () => { chosen = x.i; $('useclub').disabled = false; } }),
+        x.c.name + ' - ' + x.c.swimmers + ' swimmers, ' + x.c.entries + ' entries', score.get(x.i) ? h('span', { class: 'chip ok' }, 'Suggested') : '')));
+  };
+  $('clubpick').classList.remove('hidden'); $('clubfilter').value = ''; $('useclub').disabled = chosen == null; draw(); $('clubfilter').oninput = draw;
+  $('useclub').onclick = () => useClub(chosen, out);
+  out.replaceChildren(); msg(out, 'warn', 'This PDF contains ' + res.clubs.length + ' clubs. Choose yours below.');
+  if (S.repairs) msg(out, 'warn', 'Repaired ' + S.repairs + ' character' + (S.repairs === 1 ? '' : 's') + ' in the text (the PDF stored some letters "f" as a symbol).');
+}
+$('go').onclick = async () => {
+  const out = $('s1msg'); out.replaceChildren(); $('clubpick').classList.add('hidden');
+  const f = $('pdf').files[0];
+  if (!f) return msg(out, 'err', 'Choose the accepted entries PDF first.');
+  try {
+    const lines = await pdfLines(f), res = G.parseAny(lines); S.repairs = lines.repairs || 0;
+    if (res.fatal) return msg(out, 'err', res.errors.join(' '));
+    if (res.meta.name && !$('gname').value) $('gname').value = res.meta.name;
+    if (res.meta.dateFrom) $('d1').value = res.meta.dateFrom; if (res.meta.dateTo) $('d2').value = res.meta.dateTo;
+    if (res.meta.courseHint) { $('course').value = res.meta.courseHint; msg(out, 'warn', 'The gala title says ' + (res.meta.courseHint === 'L' ? 'Long' : 'Short') + ' Course, so the course is set to ' + (res.meta.courseHint === 'L' ? 'Long Course (50m)' : 'Short Course (25m)') + '. Please check it.'); }
+    if (res.multi) { S.parsed = res; return showPicker(out); }
+    S.parsed = null; if (S.repairs) msg(out, 'warn', 'Repaired ' + S.repairs + ' character' + (S.repairs === 1 ? '' : 's') + ' in the text (the PDF stored some letters "f" as a symbol). Please check names that contain an "f".');
+    loadResult(res, out);
+  } catch (x) { msg(out, 'err', 'Could not read this PDF: ' + (x.message || x) + '. Is it a text-based PDF (not a scan)?'); }
+};
+
+// ---------- matching ----------
+function ageDate() { return $('d1').value || new Date().toISOString().slice(0, 10); }
+function rematch() {
+  const old = S.matches; matchAll();
+  S.matches.forEach((m, k) => { const o = old.get(k); if (o && o.chosen != null && o.status !== 'auto') m.chosen = o.chosen; });   // never discard a match the coach confirmed
+  G.blockShared(S.matches);
+}
+$('d1').onchange = () => { if (S.swimmers.length) { rematch(); renderList(); } };
+function matchAll() { S.matches = G.matchAll(S.swimmers, S.roster, ageDate(), S.duplicates); }
+function pbFor(entry) {
+  const m = S.matches.get(entry.swimmerOrder); if (!m || m.chosen == null) return null;
+  const r = S.roster[m.chosen]; return (r && r.pbs && r.pbs[entry.eventName + '|' + $('course').value]) || null;
+}
+const dispName = (e) => e.swimmer.name;
+function ageOf(e) { const a = G.displayAge(e.swimmer, rosterRec(e), ageDate()); return a == null ? '-' : a; }
+
+// ---------- review ----------
+function chips(entry) {
+  const m = S.matches.get(entry.swimmerOrder), c = [];
+  if (m.status === 'auto') c.push(h('span', { class: 'chip ok' }, 'Matched'));
+  else if (m.chosen != null) c.push(h('span', { class: 'chip ok' }, 'Matched by you'));
+  else c.push(h('span', { class: 'chip bad' }, m.status === 'ambiguous' ? 'Ambiguous - choose' : m.status === 'confirm' ? (({ initial: 'Confirm match (initial differs)', order: 'Confirm match (name order differs)', conflict: 'Confirm match (initials conflict)', duplicate: 'Confirm match (duplicate name in Sheet)', shared: 'Two swimmers match one record - choose', spelling: 'Confirm match (accent or hyphen differs)', short: 'Confirm match (short forename)' })[m.reason] || 'Confirm match') : 'Unmatched'));
+  if (G.sharedChoices(S.matches).has(entry.swimmerOrder)) c.push(h('span', { class: 'chip bad' }, 'Same record as another swimmer - check'));
+  if (!G.stripSpec(entry.distance).supported) c.push(h('span', { class: 'chip bad' }, 'Sheet not supported (' + entry.distance + 'm)'));
+  if (m.chosen != null) {
+    const sh = G.buildSheet(entry, pbFor(entry));
+    if (sh.status === 'nopb') c.push(h('span', { class: 'chip warn' }, 'No PB'));
+    else { c.push(h('span', { class: 'chip ok' }, 'PB ' + sh.pbOverall));
+      if (entry.distance > 50) { const t = { ok: ['ok', 'Splits'], none: ['warn', 'No splits'], partial: ['warn', 'Some splits missing'], incomplete: ['bad', 'Splits incomplete - blanked'], mismatch: ['bad', "Splits don't add up - blanked"] }[sh.status]; c.push(h('span', { class: 'chip ' + t[0] }, t[1])); } }
+    const st = stdFor(entry);
+    c.push(st.status === 'ok' ? h('span', { class: 'chip ok' }, 'QT/CT') : h('span', { class: 'chip warn' }, st.status === 'noqt' ? 'Standards not loaded' : st.status === 'norow' ? 'No county standard' : 'No QT (no DOB)'));
+  } else c.push(h('span', { class: 'chip warn' }, 'No PB / QT (not matched)'));
+  return c;
+}
+const opt = (i, m) => h('option', { value: i, selected: m.chosen === i }, S.roster[i].name + ' (' + S.roster[i].gender + ', b. ' + S.roster[i].dob + ')');
+function resolver(entry) {
+  const m = S.matches.get(entry.swimmerOrder); if (m.status === 'auto') return null;
+  const sel = h('select', { onchange: ev => { const v = ev.target.value; m.chosen = v === '' ? null : +v; renderList(); } },
+    h('option', { value: '' }, '- no match (leave PBs blank) -'),
+    h('optgroup', { label: 'Suggested' }, m.candidates.map(i => opt(i, m))),
+    h('optgroup', { label: 'Everyone else' }, S.roster.map((r, i) => m.candidates.includes(i) ? null : opt(i, m))));
+  return sel;
+}
+function entryRow(e, showName) {
+  const cb = h('input', { type: 'checkbox', checked: S.sel.has(e.key), onchange: ev => { ev.target.checked ? S.sel.add(e.key) : S.sel.delete(e.key); count(); } });
+  const r = resolver(e);
+  return h('div', { class: 'erow' }, cb,
+    h('div', {}, showName ? h('strong', {}, dispName(e)) : ('#' + e.eventId + ' ' + e.eventDesc), showName ? h('span', { class: 'small' }, ' age ' + ageOf(e)) : ''),
+    h('div', { class: 'small' }, showName ? '' : ''), h('div', { class: 'small' }, 'Entry ' + (e.entryTime || 'NT')),
+    h('div', {}, chips(e), r || ''));
+}
+function suggestable() { return S.swimmers.filter(s => { const m = S.matches.get(s.order); return m && (m.reason === 'noage' || m.reason === 'initial') && m.chosen == null && m.candidates.length === 1 && ![...S.matches.values()].some(o => o.chosen === m.candidates[0]); }); }
+function count() {
+  const n = suggestable().length, b = $('confirmsug'); b.classList.toggle('hidden', !n);
+  b.textContent = 'Confirm ' + n + ' suggested match' + (n === 1 ? '' : 'es') + ' (same name + gender)'; $('selcount').textContent = S.sel.size + ' of ' + S.entries.length + ' selected'; }
+function renderList() {
+  const q = $('search').value.trim().toLowerCase(), list = $('list'); list.replaceChildren();
+  const ents = S.entries.filter(e => !q || e.swimmer.name.toLowerCase().includes(q));
+  if ($('view').value === 'event') {
+    const byEv = new Map(); G.sortEntries(ents).forEach(e => { if (!byEv.has(e.eventId)) byEv.set(e.eventId, []); byEv.get(e.eventId).push(e); });
+    byEv.forEach((rows, id) => list.append(h('details', { class: 'grp', open: true }, h('summary', {}, 'Event ' + id + ' - ' + rows[0].eventDesc + ' (' + rows.length + ')'), rows.map(e => entryRow(e, true)))));
+  } else {
+    S.swimmers.forEach(s => {
+      const rows = G.sortEntries(ents.filter(e => e.swimmerOrder === s.order)); if (!rows.length) return;
+      const all = h('input', { type: 'checkbox', checked: rows.every(e => S.sel.has(e.key)), onclick: ev => ev.stopPropagation(), onchange: ev => { rows.forEach(e => ev.target.checked ? S.sel.add(e.key) : S.sel.delete(e.key)); renderList(); } });
+      list.append(h('details', { class: 'grp' }, h('summary', {}, all, ' ' + s.name + ' - ' + s.gender + (s.age != null ? ', age ' + s.age : '') + ' (' + rows.length + ' events)'), rows.map(e => entryRow(e, false))));
+    });
+  }
+  if (!ents.length) list.append(h('p', { class: 'small' }, 'No swimmers match that search.'));
+  count();
+}
+$('search').oninput = renderList; $('view').onchange = renderList; $('course').onchange = () => { if (S.entries.length) renderList(); };
+$('confirmsug').onclick = () => { suggestable().forEach(s => { const m = S.matches.get(s.order); m.chosen = m.candidates[0]; }); renderList(); };
+$('selall').onclick = () => { S.entries.forEach(e => S.sel.add(e.key)); renderList(); };
+$('selnone').onclick = () => { S.sel.clear(); renderList(); };
+$('topreview').onclick = () => show(3); $('back2').onclick = () => show(2);
+
+// ---------- preview + print ----------
+function pickedEntries() { return G.sortEntries(S.entries.filter(e => S.sel.has(e.key))); }
+function checksFor(e, sh, st, spec) {
+  const out = [];
+  if (!spec.supported) out.push(['bad', 'will NOT print: ' + e.distance + 'm sheets are not designed yet']);
+  if (G.sharedChoices(S.matches).has(e.swimmerOrder)) out.push(['bad', 'same history record as another swimmer - check the PB and QT/CT']);
+  if (S.matches.get(e.swimmerOrder).chosen == null) out.push(['warn', 'swimmer not matched - PB and QT/CT left blank']);
+  else {
+    const f = { nopb: 'no PB found', none: 'PB has no recorded splits', partial: 'some PB splits missing', incomplete: 'PB splits incomplete - affected cells blanked', mismatch: "PB splits don't add up - blanked" }[sh.status];
+    if (f) out.push(['warn', f]);
+    const g = { noqt: 'county standards not loaded', norow: 'no county standard for this event/age' }[st.status]; if (g) out.push(['warn', g]);
+  }
+  return out;
+}
+function renderPreview() {
+  const picked = pickedEntries();
+  const fs = $('fswim'), fe = $('fev'), curS = fs.value, curE = fe.value;
+  fs.replaceChildren(h('option', { value: '' }, 'All selected swimmers'), ...[...new Map(picked.map(e => [e.swimmerOrder, e.swimmer.name]))].map(([o, n]) => h('option', { value: o }, n)));
+  fe.replaceChildren(h('option', { value: '' }, 'All selected events'), ...[...new Set(picked.map(e => e.eventId))].map(id => h('option', { value: id }, 'Event ' + id)));
+  fs.value = curS && [...fs.options].some(o => o.value === curS) ? curS : ''; fe.value = curE && [...fe.options].some(o => o.value === curE) ? curE : '';
+  const shown = picked.filter(e => (!fs.value || String(e.swimmerOrder) === fs.value) && (!fe.value || e.eventId === fe.value));
+  const box = $('sheets'), chk = $('checks'); box.replaceChildren(); chk.replaceChildren();
+  const items = [], notes = [];
+  shown.forEach(e => {
+    const m = S.matches.get(e.swimmerOrder), sh = G.buildSheet(e, m.chosen == null ? null : pbFor(e)), st = stdFor(e);
+    const spec = G.stripSpec(e.distance, sh.status !== 'nopb');
+    checksFor(e, sh, st, spec).forEach(c => notes.push([c[0], 'Event ' + e.eventId + ', ' + e.swimmer.name + ': ' + c[1]]));
+    if (spec.supported) items.push({ e, sh, st, spec, h: spec.height });
+  });
+  const pages = G.packPages(items);
+  $('pcount').textContent = items.length + ' sheet' + (items.length === 1 ? '' : 's') + ' on ' + pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' (Event # order)' + (shown.length > items.length ? ' - ' + (shown.length - items.length) + ' cannot be printed' : '');
+  if (notes.length) { chk.append(h('div', { class: 'msg warn' }, h('strong', {}, notes.length + ' thing' + (notes.length === 1 ? '' : 's') + ' to check (not printed on the sheets):'), h('ul', { style: 'margin:6px 0 0;padding-left:18px' }, notes.map(n => h('li', {}, n[1]))))); }
+  if (!shown.length) return box.append(h('p', { class: 'small' }, 'Nothing selected. Go back and tick the entries you want.'));
+  pages.forEach(pg => box.append(h('div', { class: 'page' }, pg.map(x => stripEl(x)))));
+  fitCells();
+}
+$('fswim').onchange = renderPreview; $('fev').onchange = renderPreview;
+function stripEl(x) {
+  const { e, sh, st, spec } = x, cols = spec.cols, big = spec.big, pbRow = spec.hasPb, N = cols + 4;
+  const sr = G.standardRows(st, sh.pbOverall), th = (t, c) => h('th', c ? { class: c } : {}, t);
+  const hat = i => (i >= spec.used ? 'x' : '');
+  const FB = 'Coach feedback / observations', lineH = pbRow ? 9 : 8.9;
+  const fbCell = h('td', { class: 'fb', rowspan: spec.rows }, h('div', { class: 'lb' }, FB), Array.from({ length: pbRow ? 4 : 3 }, () => h('div', { class: 'ln', style: 'height:' + lineH + 'mm' })));
+  const wide = h('tr', { class: 'w' }, h('td', { class: 'd', colspan: N }, h('div', {}, h('span', {}, '#' + e.eventId), h('span', {}, e.swimmer.name), h('span', {}, 'Age ' + ageOf(e)), h('span', {}, e.eventDesc))), big ? null : fbCell);
+  const head = h('tr', { class: 'hd' }, th(''), Array.from({ length: cols }, (_, i) => th(sh.labels[i] || '', hat(i))), th('Overall'),
+    h('th', {}, 'vs QT', h('span', { class: 's' }, sr.qt)), h('th', {}, 'vs CT', h('span', { class: 's' }, sr.ct)));
+  const pb = pbRow ? h('tr', { class: 'a' }, th('PB', 'l'), Array.from({ length: cols }, (_, i) => h('td', { class: hat(i) }, sh.pbSplits[i] || '')), h('td', {}, sh.pbOverall), h('td', {}, sr.dQt), h('td', {}, sr.dCt)) : null;
+  const nw = h('tr', { class: 'b' }, th('New', 'l'), Array.from({ length: cols }, (_, i) => h('td', { class: hat(i) })), h('td'), h('td'), h('td'));
+  const cg = big
+    ? h('colgroup', {}, h('col', { style: 'width:7.3%' }), h('col', { span: 8, style: 'width:7.2%' }), h('col', { style: 'width:9.5%' }), h('col', { style: 'width:12.5%' }), h('col', { style: 'width:12.5%' }))
+    : h('colgroup', {}, h('col', { style: 'width:17mm' }), h('col', { span: 4, style: 'width:14mm' }), h('col', { style: 'width:18mm' }), h('col', { span: 2, style: 'width:18.5mm' }), h('col', { style: 'width:66mm' }));
+  // 400m: the feedback is real table rows (a label row + 2 writing rows) so the ruled lines run the full width of the table.
+  const fbRows = big ? [h('tr', { class: 'fbr', style: 'height:5mm' }, h('td', { class: 'fb', colspan: N }, FB)), h('tr', { class: 'fbr', style: 'height:8.5mm' }, h('td', { class: 'fb', colspan: N })), h('tr', { class: 'fbr', style: 'height:8.5mm' }, h('td', { class: 'fb', colspan: N }))] : [];
+  return h('div', { class: 'strip' + (big ? ' big' : ''), style: 'height:' + spec.height + 'mm' }, h('table', {}, cg, wide, head, pb, nw, fbRows));
+}
+// Shrinks the swimmer/event cell text until it fits its box (never clips, never wraps).
+function fitCells() {
+  document.querySelectorAll('#sheets .d').forEach(td => {
+    td.style.fontSize = ''; let pt = 10.5;
+    const over = () => { const sp = td.querySelectorAll('span'), last = sp[sp.length - 1].getBoundingClientRect().right, c = td.getBoundingClientRect().right - parseFloat(getComputedStyle(td).paddingRight); return last > c + 0.5; };
+    while (over() && pt > 6) { pt -= 0.25; td.style.fontSize = pt + 'pt'; }
+    td.dataset.fit = over() ? 'overflow' : 'ok';
+  });
+}
+window.addEventListener('beforeprint', fitCells);
+$('print').onclick = () => window.print();
+})();
+</script>
+</body>
+</html>
