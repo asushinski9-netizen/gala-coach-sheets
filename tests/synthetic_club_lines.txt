@@ -1,0 +1,22 @@
+DEMO SPRING QUALIFIER 2027
+CLUB ACCEPTED ENTRIES
+Swim England Level 3 Licensed Meet | Licence No. 0XX000000
+Saturday 13th & Sunday and 14th March 2027 | Example Leisure Centre
+Session 1 | Session 1 | Session 1 | Session 1 | Saturday 13 March | Warm-up 1.15 pm
+Demo Club
+4 swimmers | 8 accepted entries
+Times shown are those submitted.
+Alex DEMO
+101 | Open/Male 100m IM | 1:24.65 | Session 01
+203 | Open/Male 100m Breaststroke | 1:36.70 | Session 02
+Bella SAMPLE
+102 | Female 100m IM | 1:35.24 | Session 01
+112 | Female 50m Freestyle | NT | Session 01
+Page 1
+Jean-Luc VAN DER BERG-O'NEILL
+201 | Open/Male 200m Freestyle | 2:38.86 | Session 02
+205 | Open/Male 200m Backstroke | 2:50.76 | Session 02
+Mary Jane MCDONALD
+202 | Female 200m Freestyle | 2:42.03 | Session 02
+304 | Female 50m Backstroke | 43.36 | Session 03
+Page 2
