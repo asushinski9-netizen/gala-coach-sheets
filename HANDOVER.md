@@ -1,6 +1,16 @@
 # Gala Coach Sheets - project handover
 
-Read this first in a new session. Prototype 1 (local, sample data) and Prototype 2 stages A to D (live Google Sheet data, name matching) are signed off, as are matching fix stages 1 to 3. The follow-up fixes (end of this file) are signed off. Next: publish to a public repo (see Publishing). No further stage is agreed.
+## Published baseline and recovery
+
+Coaches use the [live generator](https://asushinski9-netizen.github.io/gala-coach-sheets/). For local development, see the [README](README.md).
+
+- [PR #1](https://github.com/asushinski9-netizen/gala-coach-sheets/pull/1) published the prototype on 1 January 2027 at `12a79a971134e89e920a5e266710cff760426980`. The [regression run](https://github.com/asushinski9-netizen/gala-coach-sheets/actions/runs/53143712728) and [Pages deployment](https://github.com/asushinski9-netizen/gala-coach-sheets/actions/runs/53143711060) passed. The four suites passed 252 checks (99 core, 55 matching, 67 history, 31 payload), with the accepted W3 matching limitation below.
+- The release smoke check loaded the built-in synthetic history and the demo PDF, displayed 464 county standards and produced 12 recording sheets on two A4 preview pages. Live Sheet loading and a physical print were outside that check.
+- At the 1 January review, GitHub reported that `main` was unprotected and had no required checks. Branch protection and the repository licence decision remain open.
+- To resume work, compare current `main` with the last merged PR. For ongoing work, read the draft PR, check its branch head and open the regression run for that commit. Record the agreed scope, actual test results and outstanding manual checks in the PR. Get owner approval before merging, then check regression and Pages on the merge commit.
+- For a synthetic walkthrough, use the [matching test steps](docs/matching-test-steps.md). For the separately deployed history service, use the [Apps Script guide](apps_script/gala_history/README.md).
+
+Prototype 1, Prototype 2 stages A to D, and the matching fixes below are signed off.
 
 ## What it is
 A browser tool for a swimming-club coach. Upload a gala "accepted entries" PDF -> review swimmers/events -> print A4 recording sheets (one strip per swimmer/event, in Event # order) showing the current PB, splits and county QT/CT, with blank rows to hand-write the new time and splits. Separate from the existing Coach Dashboard (https://github.com/asushinski9-netizen/coach-dash) - never modify the dashboard, its Apps Script, or the Google Sheet from this project.
@@ -9,8 +19,8 @@ A browser tool for a swimming-club coach. Upload a gala "accepted entries" PDF -
 - Do not implement beyond what is approved; present options, wait for a go-ahead. Small, reviewable stages.
 - Historical Sheet data is read-only. Never fabricate PBs/splits. Never confuse the entry time in the PDF with a PB. Preserve course (S/L). Flag ambiguous matches; never silently attach a swimmer to another's results.
 - Synthetic data only in tests/fixtures/demos. Real PDFs and real swimmer data must never be committed or put in Project knowledge.
-- Local prototype first; if it proves useful, publish later as a standalone repo `gala-coach-sheets` on GitHub Pages with its own CI and branch protection (mirror the dashboard's protocol).
-- Target: Windows 11 + Chrome. `start.bat` runs it (Node optional; falls back to PowerShell server - the PowerShell server is untested).
+- Coaches use GitHub Pages. For development on Windows 11 with Chrome or another development machine, run `npm start` from the repository root and open http://localhost:8080.
+- Keep real PDFs, exports, backups, the private discovery brief, deployment credentials and the Sheet ID out of the repository.
 
 ## Status
 Prototype 1, done and tested (99 unit checks at the time; `npm run print-check` passes on 3 demo layouts in headless Chromium; NOT yet tested on a physical printer or Chrome on Windows):
@@ -28,7 +38,7 @@ Prototype 1, done and tested (99 unit checks at the time; `npm run print-check` 
 ## Key data facts (confirmed by the owner)
 - Results tab splits: columns G, I, K, M = 50, 100, 150, 200 SEGMENT times; H, J, L, N = cumulative. I/K/M are formulas, e.g. `=IF('Data Entry'!H1028>0,('Data Entry'!H1028-'Data Entry'!G1028),0)`. A formula result of 0 = not recorded.
 - Hazard: if an earlier cumulative is missing but a later one exists, the formula yields a wrong segment. Built-in rule: blank (and flag) the affected cells; if complete splits do not sum to the overall time (+/-0.011s), blank them all. Never calculate or estimate splits. Assumed (unverified) that 400m continues the pattern.
-- PBs come from the Sheet only (no dashboard fallback). Dashboard payload (Apps Script 2.2.4-b5) carries only {event, course, time, date} - no splits - so a new read-only endpoint is needed.
+- PBs come from the Sheet only (no dashboard fallback). Dashboard payload (Apps Script 2.2.4-b5) carries only {event, course, time, date} - no splits - so this tool uses its own read-only history endpoint.
 - Dashboard PB rule: fastest per event|course; ties go to the first by date order. Dashboard course codes S/L.
 
 ## Prototype 2 (done)
@@ -39,12 +49,18 @@ Prototype 1, done and tested (99 unit checks at the time; `npm run print-check` 
 ## Open / future
 - Optional: print gala name on sheets (not requested). Regional QT/CT (deliberately out of scope). Digital entry of times, PB comparison, export to results workflow (future only).
 - Remembered swimmer matches between galas (future consideration).
-- Publish as standalone GitHub repo (name proposed: `gala-coach-sheets`), CI, branch protection, Pages.
 - Test a physical printer and Windows Chrome; confirm 14mm split cells / 10.5mm rows suit handwriting (owner reported "looks good printed").
 
 ## Files
-- `index.html` UI (3 screens) - `src/core.js` all logic (no DOM; also used by tests) - `tests/run.js` + `tests/synthetic_*.txt` fixtures - `mock/history.json` synthetic roster/PBs/splits - `demo/*.pdf` synthetic PDFs (generated by `tools/make_demo_pdf*.py`, needs reportlab) - `tools/serve.js|serve.ps1` static servers - `tools/print-check.js` dev-only Chrome print check (needs `npm install`) - `vendor/` PDF.js (Apache-2.0).
-- Run: `start.bat` (or `node tools/serve.js`) -> http://localhost:8080. Tests: `npm test`.
+- `index.html` UI (3 screens) - `src/core.js` all logic (no DOM; also used by tests) - `tests/run.js` + `tests/synthetic_*.txt` fixtures - `mock/history.json` synthetic roster/PBs/splits - `demo/*.pdf` synthetic PDFs (generated by `tools/make_demo_pdf*.py`, needs reportlab) - `tools/serve.js` local development server - `tools/print-check.js` dev-only Chrome print check (needs `npm install`) - `vendor/` PDF.js (Apache-2.0).
+- Run the same four commands as [CI](.github/workflows/regression.yml) from the repository root:
+
+  ```sh
+  npm test
+  node tests/matching/run.js
+  node tests/history/run.js
+  node tests/payload/run.js
+  ```
 
 ## Matching fixes (approved after Stage D; three stages, owner review after each)
 ### Stage 1, wrong matches - signed off
@@ -67,22 +83,8 @@ Prototype 1, done and tested (99 unit checks at the time; `npm run print-check` 
 - Long-dash and apostrophe variants no longer trigger the "unreadable characters" warning.
 - Club accepted-entries PDFs: surnames with long-dash or apostrophe variants can now be read.
 
-## Publishing (public repo `gala-coach-sheets`)
-### Add from the working folder
-These were not in the packaged ZIP: `tests/run.js`, `tests/history/`, `tests/payload/`, `package.json`, `start.bat`, `vendor/` (keep its PDF.js licence), `tools/`, `demo/`, `mock/history.json`. The site does not read PDFs without `vendor/`.
+## Pages smoke check
 
-### Before the first commit
-- Start a fresh repository: do not reuse history that may have held real data.
-- Check `demo/`, `mock/history.json` and `tests/` hold made-up data only. Check in particular the names in `tests/synthetic_multiclub_lines.txt` and `tests/run.js`; change fixture and test together.
-- Leave out the discovery brief (it quotes a swimmer's name and times) and any real PDF, export or backup.
-- No token, web app URL or Sheet id in any file. The coach types the URL and token into the page.
-- Decide on a licence (with none, others have no right to reuse the code).
+Open the [live generator](https://asushinski9-netizen.github.io/gala-coach-sheets/), load the built-in sample under **Offline option**, then process the [synthetic entries PDF](https://asushinski9-netizen.github.io/gala-coach-sheets/demo/synthetic_entries.pdf). Review matches and open **Preview sheets**. Compare the sheet count, A4 page count and event order with the published baseline above. Record the tested commit and outcome in the PR.
 
-### Deploy
-1. Copy this package over a copy of the working folder, then run `npm test` and `node tests/matching/run.js`, `tests/history/run.js`, `tests/payload/run.js`.
-2. Create the public repo, commit, check `git status` and the file list, push.
-3. Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
-4. Open the Pages URL, load `test-kit/test_history.json`, process `test-kit/test_ages.pdf`, then try Load from Sheet.
-5. Protect `main` and require the tests to pass (CI workflow not yet written).
-
-GitHub Pages sites on one account share browser storage with the dashboard; this tool uses only `gala_` keys. Redeploying the history script is not needed for these changes.
+GitHub Pages sites on one account share browser storage with the dashboard. This tool uses its own `gala_` keys.

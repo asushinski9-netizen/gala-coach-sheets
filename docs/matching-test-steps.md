@@ -1,7 +1,7 @@
 # Matching fixes: test steps
 
-## 1. Install
-Back up your project or make a branch. Copy `src/core.js`, `index.html`, `tests/matching/run.js` and `HANDOVER.md` from this package over your own. Test files are in `test-kit/` (all names made up).
+## 1. Prepare
+Check out the branch you want to test. Run the commands below from the repository root with Node.js and npm installed. The manual checks use the synthetic files in [test-kit](../test-kit/).
 
 ## 2. Automated tests
 | Command | Expected |
@@ -13,7 +13,7 @@ Back up your project or make a branch. Copy `src/core.js`, `index.html`, `tests/
 | `npm run print-check` | Passes (`npm install` first if needed) |
 
 ## 3. Screen test
-Run `start.bat`, open http://localhost:8080 in Chrome, press Ctrl+F5. Under History data > Offline option load `test_history.json` (16 swimmers, one duplicate-name warning). Process `test_ages.pdf` (15 swimmers, 15 entries; there should be no "unreadable characters" warning).
+Run `npm start`, open http://localhost:8080 in Chrome and press Ctrl+F5. Under History data > Offline option load `test_history.json` (16 swimmers, one duplicate-name warning). Process `test_ages.pdf` (15 swimmers, 15 entries; there should be no "unreadable characters" warning).
 
 ## 4. Expected labels (View by swimmer)
 | Swimmer | Label |
